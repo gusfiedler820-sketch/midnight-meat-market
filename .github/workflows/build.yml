@@ -1,0 +1,28 @@
+name: Build Nintendo 3DS homebrew
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkitarm:latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install 3DS development libraries
+        run: dkp-pacman -Syu --noconfirm 3ds-dev
+
+      - name: Build .3dsx
+        run: make
+
+      - name: Upload Homebrew Launcher build
+        uses: actions/upload-artifact@v4
+        with:
+          name: meat-market-3dsx
+          path: meat_market.3dsx
